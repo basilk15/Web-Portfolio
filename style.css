@@ -65,15 +65,6 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
   box-shadow: 0 12px 30px rgba(16,22,18,.16);
   backdrop-filter: blur(18px);
 }
-.cyl-nav__shell::before {
-  content: "BASIL // PORTFOLIO";
-  flex: 1 1 auto;
-  min-width: 144px;
-  padding-left: 12px;
-  color: var(--lime);
-  font: 500 10px/1 var(--mono);
-  letter-spacing: .15em;
-}
 .cyl-nav__link {
   position: relative;
   display: inline-flex;
@@ -127,12 +118,6 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
   background-size: 46px 46px, 46px 46px, auto, auto, auto;
   border: 1px solid var(--ink);
 }
-.layout.hero::before {
-  content: "CE / SECURITY / SYSTEMS / CLOUD";
-  position: absolute; right: -71px; bottom: 43px; z-index: 1;
-  color: rgba(255,253,247,.17); font: 500 10px var(--mono); letter-spacing: .25em;
-  transform: rotate(-90deg); transform-origin: center;
-}
 .container {
   position: relative; z-index: 2; display: flex; flex-direction: column;
   min-width: 0; padding: 40px 40px 34px; border-right: 1px solid rgba(255,253,247,.16);
@@ -143,7 +128,6 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
   overflow: hidden; border: 1px solid rgba(255,253,247,.45); border-radius: 0;
   background: var(--paper-deep);
 }
-.photo-card::after { content: "BK / 26"; position: absolute; right: 11px; bottom: 9px; padding: 5px 7px; color: var(--ink); background: var(--lime); font: 500 9px var(--mono); letter-spacing: .08em; }
 .container .profile-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 7%; filter: saturate(1.05) contrast(1.02); transition: filter .35s ease, transform .45s ease; }
 .photo-card:hover .profile-photo { filter: saturate(1.12) contrast(1.03); transform: scale(1.02); }
 .name-block { margin-top: 27px; }
@@ -158,7 +142,6 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 .container .btn-verify { margin-top: 9px !important; }
 
 .intro-side { position: relative; z-index: 2; display: flex; align-items: flex-end; min-width: 0; padding: 92px clamp(30px, 6vw, 98px) 58px; }
-.intro-side::before { content: "BASIL KHOWAJA — PORTFOLIO 2026"; position: absolute; top: 40px; right: clamp(30px, 6vw, 98px); color: rgba(255,253,247,.52); font: 500 10px var(--mono); letter-spacing: .13em; }
 .hero-beat { max-width: 760px; }
 .intro-side h1 { max-width: 700px; margin: 0 0 29px; color: var(--lime); font: 600 clamp(3.7rem, 8vw, 8.6rem)/.82 var(--serif); letter-spacing: -.06em; }
 .hero-title-shimmer { display: block; }
@@ -170,13 +153,6 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 .chapter { position: relative; display: grid; grid-template-columns: 260px minmax(0,1fr); gap: 46px; margin: 0; padding: 108px 0; border-bottom: 1px solid var(--line); }
 .chapter:first-child { padding-top: 100px; }
 .chapter-head { align-self: start; position: sticky; top: 95px; }
-.chapter-head::before { display: block; margin-bottom: 16px; color: var(--orange); font: 500 10px var(--mono); letter-spacing: .16em; }
-#qualifications .chapter-head::before { content: "02 / FOUNDATION"; }
-#certifications .chapter-head::before { content: "03 / CREDENTIALS"; }
-#experience .chapter-head::before { content: "04 / FIELDWORK"; }
-#projects .chapter-head::before { content: "05 / SELECTED WORK"; }
-#achievements .chapter-head::before { content: "06 / MILESTONES"; }
-#publications .chapter-head::before { content: "07 / IN PRINT"; }
 .sections .section-title { margin: 0; color: var(--ink); font-size: clamp(2.45rem, 4vw, 4.5rem); font-weight: 800; line-height: .9; letter-spacing: -.075em; }
 .sections .section-title::after { content: ""; display: block; width: 40px; height: 7px; margin-top: 22px; background: var(--lime); }
 .chapter-progress { width: 100%; height: 1px; margin-top: 25px; background: var(--line); transform-origin: left; }
@@ -205,7 +181,6 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 .sections .cert-list:hover { animation-play-state: paused; }
 .sections .cert-list li { flex: 0 0 300px; }
 .sections .cert-item { display: grid; min-height: 165px; padding: 18px; border: 1px solid var(--ink); background: var(--cream); }
-.sections .cert-item::before { content: "VERIFIED STUDY"; color: var(--orange); font: 500 9px var(--mono); letter-spacing: .13em; }
 .sections .cert-title { align-self: center; font-size: .98rem; font-weight: 800; line-height: 1.35; letter-spacing: -.025em; }
 
 /* Image / evidence treatment ------------------------------------------- */
@@ -224,9 +199,7 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 .btn-verify { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 13px; border: 1px solid var(--ink); color: var(--ink); background: var(--lime); font: 500 10px/1 var(--mono); letter-spacing: .04em; text-decoration: none; text-transform: uppercase; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
 .btn-verify:hover, .btn-verify:focus-visible { background: var(--orange); box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px,-2px); outline: none; }
 
-/* The major academic work gets larger, editorial case-file composition. */
-#projects .section-body > .beat:not(:first-child) { padding-left: clamp(0px, 3.5vw, 58px); }
-#projects .section-body > .beat:not(:first-child)::before { content: "CASE"; position: absolute; top: 5px; left: 0; color: var(--orange); font: 500 9px var(--mono); letter-spacing: .13em; writing-mode: vertical-rl; }
+/* The major academic work gets larger, editorial card composition. */
 .project-section-title { margin-bottom: 28px !important; scroll-margin-top: calc(var(--nav-height) + 44px); }
 .project-section-title::after { background: var(--orange) !important; }
 .aws-pipeline-row { display: grid; grid-template-columns: 135px 42px minmax(0,1fr); align-items: center; gap: 16px; max-width: 850px; margin: 27px 0 0; padding: 19px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -250,27 +223,28 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 .node-1 { top: 10%; left: 10%; }.node-2 { top: 10%; right: 10%; }.node-3 { bottom: 10%; left: 10%; }.node-4 { bottom: 10%; right: 10%; }.node-5 { top: 43%; left: 5%; }
 .lwc-tag { position: absolute; bottom: 11px; left: 50%; padding: 4px 7px; color: var(--ink); background: var(--lime); font: 500 8px var(--mono); letter-spacing: .08em; text-transform: uppercase; transform: translateX(-50%); }
 
-/* Side projects: two bold signal panels, intentionally unlike the rest. */
+/* Side projects: bold signal panels, intentionally unlike the rest. */
 .side-project-card { position: relative; display: grid; grid-template-columns: minmax(260px,.9fr) minmax(0,1.1fr); gap: 35px; align-items: stretch; margin-top: 25px; padding: 0; overflow: hidden; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); }
-.side-project-card::before { content: "SIDE BUILD // 2026"; position: absolute; z-index: 1; top: 14px; left: 17px; color: var(--lime); font: 500 9px var(--mono); letter-spacing: .13em; }
 .side-project-card__visual { display: grid; min-height: 300px; place-items: center; overflow: hidden; background: radial-gradient(circle at center, rgba(199,255,75,.26), transparent 15%), linear-gradient(135deg, #243224, #101612 70%); }
 .side-project-card__visual::before { content: ""; width: 76%; aspect-ratio: 1; border: 1px solid rgba(199,255,75,.3); border-radius: 50%; box-shadow: 0 0 0 18px rgba(199,255,75,.04), 0 0 0 36px rgba(199,255,75,.03); }
 .side-project-logo-wrap { position: absolute; z-index: 1; width: min(75%, 320px); margin: 0; }
 .side-project-logo { width: 100%; filter: drop-shadow(0 9px 20px rgba(0,0,0,.5)); }
-.side-project-card__content { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 54px 43px 38px 0; }
-.side-project-kicker { margin: 0 0 13px; color: var(--lime) !important; font: 500 10px var(--mono) !important; letter-spacing: .13em; text-transform: uppercase; }
+.side-project-card__content { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 38px 43px 38px 0; }
 .side-project-title { margin: 0 0 12px; color: var(--paper); font-size: clamp(2.7rem,4vw,4.7rem); font-weight: 800; line-height: .85; letter-spacing: -.08em; }
 .side-project-copy { margin: 0; color: rgba(255,253,247,.72) !important; font-size: .98rem !important; line-height: 1.7 !important; }
 .side-project-card .btn-verify { border-color: var(--lime); color: var(--lime); background: transparent; }
 .side-project-card .btn-verify:hover, .side-project-card .btn-verify:focus-visible { color: var(--ink); background: var(--lime); box-shadow: 4px 4px 0 var(--paper); }
 .side-project-card--wpify { background: #e6ffe5; color: var(--ink); }
-.side-project-card--wpify::before { color: var(--ink); }
 .side-project-card--wpify .side-project-card__visual { background: radial-gradient(circle at center, rgba(36,174,92,.3), transparent 16%), linear-gradient(135deg, #96e7a6, #e8ffe9 72%); }
 .side-project-card--wpify .side-project-card__visual::before { border-color: rgba(16,22,18,.25); box-shadow: 0 0 0 18px rgba(16,22,18,.05), 0 0 0 36px rgba(16,22,18,.03); }
 .side-project-card--wpify .side-project-title { color: var(--ink); }
 .side-project-card--wpify .side-project-copy { color: var(--muted) !important; }
-.side-project-card--wpify .side-project-kicker { color: #247b39 !important; }
 .side-project-card--wpify .btn-verify { border-color: var(--ink); color: var(--ink); }
+.side-project-card--baudtide { background: linear-gradient(135deg, #071923, #0b111b 72%); }
+.side-project-card--baudtide .side-project-card__visual { background: radial-gradient(circle at center, rgba(90,200,174,.3), transparent 16%), linear-gradient(135deg, #0b2b43, #071419 72%); }
+.side-project-card--baudtide .side-project-card__visual::before { border-color: rgba(90,200,174,.32); box-shadow: 0 0 0 18px rgba(90,200,174,.06), 0 0 0 36px rgba(90,200,174,.035); }
+.side-project-card--baudtide .btn-verify { border-color: #5ac8ae; color: #5ac8ae; }
+.side-project-card--baudtide .btn-verify:hover, .side-project-card--baudtide .btn-verify:focus-visible { color: var(--ink); background: #5ac8ae; box-shadow: 4px 4px 0 var(--paper); }
 
 /* Achievements & publication ------------------------------------------- */
 .achievement-award-row { padding-top: 0 !important; border-top: 0 !important; }
@@ -292,7 +266,6 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 .chapter-title.section-zoom.is-visible { opacity: 1; transform: none; }
 
 @media (max-width: 1120px) {
-  .cyl-nav__shell::before { display: none; }
   .cyl-nav__shell { justify-content: center; }
   .layout.hero { grid-template-columns: minmax(280px,.7fr) minmax(0,1.3fr); }
   .container { padding: 34px 30px; }
@@ -311,11 +284,11 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
   .cyl-nav__shell { position: absolute; top: calc(100% + 5px); left: 0; display: grid; width: 100%; padding: 6px; visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(-6px); }
   .cyl-nav__shell.is-mobile-open { visibility: visible; opacity: 1; pointer-events: auto; transform: none; }
   .cyl-nav__link { width: 100%; padding: 0 12px; }.cyl-nav__compound { display: grid; grid-template-columns: 1fr 40px; }.cyl-nav__menu-button { width: 40px; }.cyl-nav__menu { position: static; margin: 6px 0; }
-  .layout.hero { grid-template-columns: 1fr; min-height: 0; }.layout.hero::before { display: none; }.container { border-right: 0; border-bottom: 1px solid rgba(255,253,247,.16); }.photo-card { max-width: 350px; }.intro-side { min-height: 0; padding: 92px 30px 46px; }.intro-side::before { top: 28px; right: 30px; }.intro-side h1 { font-size: clamp(3.8rem, 15vw, 6.5rem); }
+  .layout.hero { grid-template-columns: 1fr; min-height: 0; }.container { border-right: 0; border-bottom: 1px solid rgba(255,253,247,.16); }.photo-card { max-width: 350px; }.intro-side { min-height: 0; padding: 92px 30px 46px; }.intro-side h1 { font-size: clamp(3.8rem, 15vw, 6.5rem); }
   .chapter { display: block; padding: 67px 0; }.chapter:first-child { padding-top: 70px; }.chapter-head { position: static; margin-bottom: 46px; }.chapter-progress { display: none; }
   .sections .qual-grid { grid-template-columns: 1fr; }.sections .qual-card, .sections .qual-card + .qual-card { display: grid; grid-template-columns: 100px 1fr; gap: 20px; min-height: 0; padding: 20px 0; border-right: 0; border-bottom: 1px solid var(--line); }.sections .qual-card:last-child { border-bottom: 0; }.sections .qual-logo { width: 90px; height: 52px; margin: 0; }.sections .qual-title { max-width: none; }.sections .qual-meta { grid-column: 2; margin-top: -14px; }
-  .sections .project-poster-row { grid-template-columns: 1fr; gap: 25px; }.aws-pipeline-row { grid-template-columns: 104px 30px minmax(0,1fr); gap: 10px; padding: 13px; }.network { grid-template-columns: 1fr; }.network-text p { margin-bottom: 4px !important; }.network-viz { aspect-ratio: 4/3; } #projects .section-body > .beat:not(:first-child) { padding-left: 0; } #projects .section-body > .beat:not(:first-child)::before { position: static; display: block; margin-bottom: 13px; writing-mode: horizontal-tb; }
-  .side-project-card { grid-template-columns: 1fr; gap: 0; }.side-project-card__visual { min-height: 245px; }.side-project-card__content { padding: 48px 25px 30px; }.side-project-card .project-actions { margin-top: 18px; }
+  .sections .project-poster-row { grid-template-columns: 1fr; gap: 25px; }.aws-pipeline-row { grid-template-columns: 104px 30px minmax(0,1fr); gap: 10px; padding: 13px; }.network { grid-template-columns: 1fr; }.network-text p { margin-bottom: 4px !important; }.network-viz { aspect-ratio: 4/3; } #projects .section-body > .beat:not(:first-child) { padding-left: 0; }
+  .side-project-card { grid-template-columns: 1fr; gap: 0; }.side-project-card__visual { min-height: 245px; }.side-project-card__content { padding: 34px 25px 30px; }.side-project-card .project-actions { margin-top: 18px; }
 }
 
 @media (max-width: 560px) {
@@ -380,8 +353,6 @@ body::after {
     rgba(9, 13, 10, .88);
   box-shadow: 0 18px 60px rgba(0, 0, 0, .3), inset 0 1px rgba(255, 255, 255, .08);
 }
-.cyl-nav__shell::before { content: none; display: none; }
-
 .cyl-nav__link { border-radius: 10px; }
 .cyl-nav__link.is-active { box-shadow: 0 0 30px rgba(200, 255, 82, .22); }
 
@@ -489,24 +460,6 @@ body::after {
 #certifications, #achievements { --scene-accent: 255, 119, 81; }
 #experience, #publications { --scene-accent: 130, 207, 255; }
 
-.chapter::after {
-  position: absolute;
-  z-index: -1;
-  right: -24px;
-  top: -82px;
-  color: rgba(var(--scene-accent), .028);
-  font: 800 clamp(15rem, 30vw, 31rem)/1 var(--sans);
-  letter-spacing: -.12em;
-  transform: translate3d(0, calc(var(--p, 0) * -36px), 0);
-  transition: transform .12s linear;
-}
-#qualifications::after { content: "02"; }
-#certifications::after { content: "03"; }
-#experience::after { content: "04"; }
-#projects::after { content: "05"; }
-#achievements::after { content: "06"; }
-#publications::after { content: "07"; }
-
 .chapter::before {
   content: "";
   position: absolute;
@@ -578,16 +531,6 @@ body::after {
   transition: background .35s ease, transform .35s cubic-bezier(.2,.8,.2,1);
 }
 .sections .qual-card + .qual-card { padding-left: 28px; }
-.sections .qual-card::before {
-  content: "0" counter(qualification);
-  position: absolute;
-  right: 18px;
-  top: 17px;
-  color: rgba(255,255,255,.18);
-  font: 500 10px var(--mono);
-}
-.sections .qual-grid { counter-reset: qualification; }
-.sections .qual-card { counter-increment: qualification; }
 .sections .qual-card:hover { z-index: 1; background: rgba(200,255,82,.065); transform: translateY(-7px); }
 .sections .qual-logo { margin-bottom: 52px; filter: grayscale(1) brightness(1.9); opacity: .88; }
 .sections .qual-title { max-width: 260px; color: var(--night-text); font-size: 1.05rem; }
@@ -637,7 +580,6 @@ body::after {
   transform: rotate(18deg);
   animation: credential-scan 6s ease-in-out infinite;
 }
-.sections .cert-item::before { color: var(--ember); }
 .sections .cert-title { font-size: 1.02rem; }
 
 /* Work experience becomes a timeline with animated nodes. */
@@ -665,7 +607,7 @@ body::after {
   animation: timeline-beacon 3s ease-in-out infinite;
 }
 
-/* Selected work is now a set of roomy case-study stages. */
+/* Selected work is now a set of roomy project stages. */
 .project-section-title {
   color: var(--night-text) !important;
   font-size: clamp(2.8rem, 6vw, 6.4rem) !important;
@@ -731,7 +673,7 @@ body::after {
   align-items: center;
   min-height: 210px;
   margin-bottom: 42px;
-  padding: 42px 34px 26px;
+  padding: 30px 34px 26px;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.76);
   border-radius: 18px 4px 18px 4px;
@@ -739,15 +681,6 @@ body::after {
     linear-gradient(120deg, rgba(130,207,255,.16), transparent 42%),
     #f7f5ef;
   box-shadow: 0 24px 70px rgba(0,0,0,.28), inset 0 1px #fff;
-}
-#publications .publication-logo-band::before {
-  content: "CONFERENCE / 2026";
-  position: absolute;
-  top: 15px;
-  left: 20px;
-  color: #315d91;
-  font: 500 9px/1 var(--mono);
-  letter-spacing: .16em;
 }
 #publications .publication-logo-band::after {
   content: "";
@@ -895,7 +828,6 @@ body::after {
   #experience .section-body::before { left: 4px; }
   #experience .section-body > .beat::before { left: -30px; width: 10px; height: 10px; }
   #projects .section-body > .beat:not(:first-child) { padding: 28px 20px; }
-  #projects .section-body > .beat:not(:first-child)::before { position: static; display: block; margin-bottom: 16px; writing-mode: horizontal-tb; }
   .project-section-title { font-size: clamp(2.8rem, 14vw, 4.5rem) !important; }
   .sections .project-poster-row { grid-template-columns: 1fr; }
   .achievement-award-media { grid-template-columns: 1fr; }
@@ -903,7 +835,7 @@ body::after {
   .achievement-award-photo--primary,
   .achievement-award-photo--certificate { min-height: 0; }
   .publication-content-card { padding: 24px 0 24px 20px; }
-  #publications .publication-logo-band { min-height: 0; padding: 38px 18px 20px; }
+  #publications .publication-logo-band { min-height: 0; padding: 28px 18px 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
