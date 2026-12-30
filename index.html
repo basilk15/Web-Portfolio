@@ -19,6 +19,9 @@
     <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5" /></symbol>
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5" />
+      </symbol>
       <symbol id="bird" viewBox="0 0 40 16">
         <path d="M0 1q11 0 19 8Q27 2 40 3 25 6 20 14l-3-1Q11 5 0 1Z" />
       </symbol>
@@ -130,64 +133,76 @@
       <section class="wrap section" id="work">
         <div class="label">Web development</div>
         <h2>Selected work<span>.</span></h2>
-        <article class="project">
-          <a class="visual wt" href="https://www.wt-av.ai/" target="_blank" rel="noopener">
-            <img src="assets/avionics.webp" width="1440" height="920" alt="Open the WTech Avionics website" />
+        <article class="project" data-shot="avionics">
+          <a class="visual" href="assets/avionics.webp" aria-label="Preview WTech Avionics homepage">
+            <img src="assets/walnut.webp" alt="" width="1360" height="907" loading="lazy" />
+            <span aria-hidden="true" class="preview-cursor"
+              ><svg class="icon"><use href="#expand" /></svg
+            ></span>
           </a>
-          <div>
-            <div class="meta">01 / Avionics</div>
+          <div class="description">
+            <div class="meta"><span>01</span>Avionics</div>
             <h3>WTech Avionics</h3>
             <p>
               I built a product site where visitors can explore aircraft and flight software, check autopilot
               specifications, and download firmware.
             </p>
-            <a class="line-link" href="https://www.wt-av.ai/" target="_blank" rel="noopener"
-              >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-            ></a>
+            <div class="project-actions">
+              <a class="line-link" href="https://www.wt-av.ai/" target="_blank" rel="noopener"
+                >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a class="preview-link" href="assets/avionics.webp" aria-label="Preview WTech Avionics"
+                ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg> Preview</a
+              >
+            </div>
           </div>
         </article>
-        <article class="project">
-          <a class="visual freight" href="https://tojdoronlogistics.com/" target="_blank" rel="noopener">
-            <img
-              src="assets/tojdoron.webp"
-              width="1440"
-              height="920"
-              loading="lazy"
-              alt="Open the Tojdoron Logistics website"
-            />
+        <article class="project" data-shot="tojdoron">
+          <a class="visual" href="assets/tojdoron.webp" aria-label="Preview Tojdoron Logistics homepage">
+            <img src="assets/freight.webp" alt="" width="1360" height="907" loading="lazy" />
+            <span aria-hidden="true" class="preview-cursor"
+              ><svg class="icon"><use href="#expand" /></svg
+            ></span>
           </a>
-          <div>
-            <div class="meta">02 / Logistics</div>
+          <div class="description">
+            <div class="meta"><span>02</span>Logistics</div>
             <h3>Tojdoron Logistics</h3>
             <p>
               I built a bilingual website for an international freight company in Dushanbe. Customers can
               switch between English and Russian, compare shipping options, and request a quote.
             </p>
-            <a class="line-link" href="https://tojdoronlogistics.com/" target="_blank" rel="noopener"
-              >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-            ></a>
+            <div class="project-actions">
+              <a class="line-link" href="https://tojdoronlogistics.com/" target="_blank" rel="noopener"
+                >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a class="preview-link" href="assets/tojdoron.webp" aria-label="Preview Tojdoron Logistics"
+                ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg> Preview</a
+              >
+            </div>
           </div>
         </article>
-        <article class="project">
-          <a class="visual aerospace" href="https://woot-tech.com/" target="_blank" rel="noopener">
-            <img
-              src="assets/woot.webp"
-              width="1440"
-              height="920"
-              loading="lazy"
-              alt="Open the Woot Tech website"
-            />
+        <article class="project" data-shot="woot">
+          <a class="visual" href="assets/woot.webp" aria-label="Preview Woot Tech homepage">
+            <img src="assets/flight.webp" alt="" width="1360" height="907" loading="lazy" />
+            <span aria-hidden="true" class="preview-cursor"
+              ><svg class="icon"><use href="#expand" /></svg
+            ></span>
           </a>
-          <div>
-            <div class="meta">03 / Aerospace</div>
+          <div class="description">
+            <div class="meta"><span>03</span>Aerospace</div>
             <h3>Woot Tech</h3>
             <p>
               I rebuilt Woot Tech’s corporate site in Next.js and deployed it to the cloud. Visitors can
               explore aircraft in 3D and browse the product catalogue.
             </p>
-            <a class="line-link" href="https://woot-tech.com/" target="_blank" rel="noopener"
-              >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-            ></a>
+            <div class="project-actions">
+              <a class="line-link" href="https://woot-tech.com/" target="_blank" rel="noopener"
+                >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a class="preview-link" href="assets/woot.webp" aria-label="Preview Woot Tech"
+                ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg> Preview</a
+              >
+            </div>
           </div>
         </article>
       </section>
@@ -196,6 +211,29 @@
           <div>
             <div class="label">Services</div>
             <h2>What I do<span>.</span></h2>
+            <svg class="terrain" aria-hidden="true" viewBox="0 0 560 350" fill="none">
+              <defs>
+                <linearGradient id="height-ink" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#fbfaf6" />
+                  <stop offset="1" stop-color="#81a4ca" stop-opacity=".16" />
+                </linearGradient>
+                <linearGradient id="sun-ink" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#ff5429" />
+                  <stop offset="1" stop-color="#ff5429" stop-opacity=".32" />
+                </linearGradient>
+              </defs>
+              <circle cx="352" cy="91" r="67" fill="url(#sun-ink)" />
+              <g class="ridges" stroke="url(#height-ink)" fill="#111e2b" stroke-linejoin="round"></g>
+              <path
+                class="route"
+                d="M69 272Q151 231 169 227T180 207T229 179T240 152T280 50"
+                pathLength="1"
+                stroke="#ff673b"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <circle class="summit" cx="280" cy="50" r="5" fill="#ff6433" />
+            </svg>
           </div>
           <div class="offer">
             <div>
@@ -451,5 +489,30 @@
         </div>
       </div>
     </footer>
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <div class="viewer-bar">
+        <strong id="viewer-title" aria-live="polite"></strong>
+        <a target="_blank" rel="noopener"
+          >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <button class="close" aria-label="Close preview" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+        </button>
+      </div>
+      <div class="viewer-stage"></div>
+      <div class="viewer-controls">
+        <button class="prev" aria-label="Previous project">
+          <svg class="icon" aria-hidden="true"><use href="#down" /></svg>
+        </button>
+        <span class="counter"></span>
+        <button class="next" aria-label="Next project">
+          <svg class="icon" aria-hidden="true"><use href="#down" /></svg>
+        </button>
+        <div role="group" aria-label="Preview size">
+          <button data-size="desktop" aria-pressed="true">Desktop</button>
+          <button data-size="mobile" aria-pressed="false">Mobile</button>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
