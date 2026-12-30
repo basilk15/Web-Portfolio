@@ -1,510 +1,455 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basil Khowaja | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <main class="page">
-        <nav class="cyl-nav" aria-label="Portfolio sections" data-nav>
-            <button class="cyl-nav__mobile-toggle" type="button" data-mobile-nav-toggle aria-expanded="false" aria-controls="portfolio-nav-menu">
-                <span>Menu</span>
-                <span class="cyl-nav__mobile-icon" aria-hidden="true"></span>
-            </button>
-            <div class="cyl-nav__shell" id="portfolio-nav-menu" data-nav-shell>
-                <a class="cyl-nav__link" href="#about" data-nav-link data-nav-target="about">About</a>
-                <a class="cyl-nav__link" href="#qualifications" data-nav-link data-nav-target="qualifications">Qualifications</a>
-                <a class="cyl-nav__link" href="#certifications" data-nav-link data-nav-target="certifications">Certifications</a>
-                <a class="cyl-nav__link" href="#experience" data-nav-link data-nav-target="experience">Experience</a>
-                <div class="cyl-nav__item cyl-nav__item--has-menu" data-nav-item>
-                    <div class="cyl-nav__compound">
-                        <a class="cyl-nav__link" href="#projects" data-nav-link data-nav-target="projects">Projects</a>
-                        <button class="cyl-nav__menu-button" type="button" data-nav-toggle aria-expanded="false" aria-controls="projects-menu" aria-label="Open project categories">
-                            <span class="cyl-nav__caret" aria-hidden="true"></span>
-                        </button>
-                    </div>
-                    <div class="cyl-nav__menu" id="projects-menu" role="menu" aria-label="Project types" data-nav-menu>
-                        <a class="cyl-nav__sublink" href="#academic-projects" role="menuitem" data-subnav-link data-subnav-target="academic-projects">Academic Projects</a>
-                        <a class="cyl-nav__sublink" href="#side-projects" role="menuitem" data-subnav-link data-subnav-target="side-projects">Side Projects</a>
-                    </div>
-                </div>
-                <a class="cyl-nav__link" href="#achievements" data-nav-link data-nav-target="achievements">Achievements</a>
-                <a class="cyl-nav__link" href="#publications" data-nav-link data-nav-target="publications">Publications</a>
-            </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Basil Khowaja — Full-stack Developer &amp; Computer Engineer</title>
+    <meta
+      name="description"
+      content="I design, build and deploy custom websites and web applications. Explore my work for WTech Avionics, Tojdoron Logistics and Woot Tech, or get in touch about a project."
+    />
+    <meta name="theme-color" content="#f9f7f1" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/summit.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" /></symbol>
+      <symbol id="bird" viewBox="0 0 40 16">
+        <path d="M0 1q11 0 19 8Q27 2 40 3 25 6 20 14l-3-1Q11 5 0 1Z" />
+      </symbol>
+      <filter id="paper" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".89 0 0 0 .018   0 .965 0 0 .018   0 0 1.053 0 .02   0 0 0 1 0" />
+      </filter>
+    </svg>
+    <a class="skip" href="#work">Skip to work</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home" aria-label="Basil Khowaja, home"
+          ><img src="assets/mark.svg" width="57" height="31" alt=""
+        /></a>
+        <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+        <nav id="nav" aria-label="Main navigation">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
         </nav>
-        <section class="layout hero" id="about" data-nav-section>
-            <div class="container">
-                <div class="photo-card">
-                    <img src="profile-new.jpeg" alt="Basil photo" class="profile-photo">
-                </div>
-                <div class="name-block">
-                    <h1>
-                        Basil Khowaja
-                    </h1>
-                    <div class="taglines">
-                        <p>Computer Engineering student at Habib University | Class of 2026</p>
-                        <p>VAPT &amp; DevOps enthusiast</p>
-                    </div>
-                    <div class="social">
-                    <a href="https://www.linkedin.com/in/basil-khowaja-073b9825b/" aria-label="LinkedIn" class="social__link" title="LinkedIn" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.036-1.849-3.036-1.851 0-2.134 1.445-2.134 2.939v5.666H9.355V9h3.414v1.561h.049c.476-.9 1.637-1.849 3.369-1.849 3.602 0 4.268 2.371 4.268 5.455v6.285zM5.337 7.433a2.064 2.064 0 110-4.128 2.064 2.064 0 010 4.128zM7.114 20.452H3.555V9h3.559v11.452z" fill="currentColor"/>
-                        </svg>
-                    </a>
-                    <a href="mailto:basilkhowaja123@gmail.com" aria-label="Gmail" class="social__link" title="Gmail" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
-                            <path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6c0-1.1-.9-2-2-2Zm0 4.5V18H4V8.5l8 5 8-5ZM4 6h16l-8 5L4 6Z"/>
-                        </svg>
-                    </a>
-                    <a href="https://github.com/basilk15" aria-label="GitHub" class="social__link" title="GitHub" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true">
-                            <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-                        </svg>
-                    </a>
-                    </div>
-                    <img
-                        class="reveal reveal-up"
-                        src="https://tryhackme-badges.s3.amazonaws.com/bas1lk15.png"
-                        alt="TryHackMe Badge for bas1lk15"
-                        style="display:block;margin-top:12px;width:100%;height:auto;"
-                        loading="lazy"
-                        referrerpolicy="no-referrer"
-                    />
-                    <a
-                        class="btn-verify reveal reveal-up"
-                        href="https://tryhackme.com/p/bas1lk15"
-                        target="_blank"
-                        rel="noopener"
-                        aria-label="View my TryHackMe profile"
-                        style="margin-top:8px;"
-                    >
-                        View my THM profile
-                    </a>
-                </div>
+        <a class="pill talk" href="#contact"
+          >Let’s talk <svg class="icon"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main>
+      <section id="home" class="hero" aria-labelledby="name">
+        <div class="scenery" aria-hidden="true">
+          <img src="assets/summit.webp" fetchpriority="high" alt="" />
+          <div class="flock">
+            <svg><use href="#bird" /></svg><svg><use href="#bird" /></svg><svg><use href="#bird" /></svg>
+            <svg><use href="#bird" /></svg><svg><use href="#bird" /></svg>
+          </div>
+        </div>
+        <div class="wrap intro">
+          <div class="status"><span></span>Available for work</div>
+          <h1 id="name">Basil Khowaja<span>.</span></h1>
+          <p>
+            I’m a full-stack developer and computer engineer<br class="desktop" />
+            building websites, web apps, and cloud systems.
+          </p>
+          <div class="actions">
+            <a class="pill" href="#work"
+              >View my work <svg class="icon"><use href="#down" /></svg
+            ></a>
+            <div class="social" role="group" aria-label="Social links">
+              <a
+                href="https://github.com/basilk15"
+                aria-label="GitHub"
+                class="social__link"
+                title="GitHub"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/basil-khowaja-073b9825b/"
+                aria-label="LinkedIn"
+                class="social__link"
+                title="LinkedIn"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.036-1.849-3.036-1.851 0-2.134 1.445-2.134 2.939v5.666H9.355V9h3.414v1.561h.049c.476-.9 1.637-1.849 3.369-1.849 3.602 0 4.268 2.371 4.268 5.455v6.285zM5.337 7.433a2.064 2.064 0 110-4.128 2.064 2.064 0 010 4.128zM7.114 20.452H3.555V9h3.559v11.452z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </a>
+              <a
+                href="mailto:basilkhowaja123@gmail.com"
+                aria-label="Email"
+                class="social__link"
+                title="Email"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    fill="currentColor"
+                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6c0-1.1-.9-2-2-2Zm0 4.5V18H4V8.5l8 5 8-5ZM4 6h16l-8 5L4 6Z"
+                  />
+                </svg>
+              </a>
             </div>
-            <div class="intro-side">
-                <div class="hero-beat" data-beat>
-                    <h1 class="reveal reveal-up hero-title-shimmer" data-text="Hi there I am Basil!" data-typewriter>Hi there I am Basil!</h1>
-                    <h2 class="reveal reveal-up">
-  I am a Computer Engineering senior at Habib University, Class of 2026.<br>
-  <br>
-  My academic journey has been shaped by a strong focus on networks, IoT, and applied cryptography, particularly through my Final Year Project, <em>Lightweight Cryptographic Framework for Secure IoT Communication</em>. Alongside this work, I have developed a strong interest in software engineering and full-stack development.<br>
-  <br>
-  I have built and deployed several web applications using React.js and Next.js, hosting them on AWS and integrating cloud services to create scalable, production-ready systems. In addition to web platforms, I have also developed Electron-based desktop applications for Windows and Linux, focusing on practical tools and user-oriented software.<br>
-  <br>
-  My work also includes hands-on experience with Linux utilities, cloud infrastructure, and microcontroller platforms such as the ESP32. Beyond coursework, I have participated in research initiatives like the Summer Tehqiq Program and contributed to open-source projects.<br>
-  <br>
-  This blend of academic rigor, applied research, hardware systems, and software engineering continues to shape my growth as an engineer focused on building secure, scalable, and real-world technology solutions.
-                    </h2>
-                </div>
+          </div>
+        </div>
+        <div class="wrap hero-base">
+          <a href="#work"
+            ><svg class="icon"><use href="#down" /></svg>Scroll to explore</a
+          >
+          <button class="audio" type="button" aria-pressed="false" title="Mountain ambience">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="sound">Sound off</span>
+          </button>
+          <audio loop preload="none" src="assets/air.mp3"></audio>
+        </div>
+      </section>
+      <section class="wrap section" id="work">
+        <div class="label">Web development</div>
+        <h2>Selected work<span>.</span></h2>
+        <article class="project">
+          <a class="visual wt" href="https://www.wt-av.ai/" target="_blank" rel="noopener">
+            <img src="assets/avionics.webp" width="1440" height="920" alt="Open the WTech Avionics website" />
+          </a>
+          <div>
+            <div class="meta">01 / Avionics</div>
+            <h3>WTech Avionics</h3>
+            <p>
+              I built a product site where visitors can explore aircraft and flight software, check autopilot
+              specifications, and download firmware.
+            </p>
+            <a class="line-link" href="https://www.wt-av.ai/" target="_blank" rel="noopener"
+              >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </article>
+        <article class="project">
+          <a class="visual freight" href="https://tojdoronlogistics.com/" target="_blank" rel="noopener">
+            <img
+              src="assets/tojdoron.webp"
+              width="1440"
+              height="920"
+              loading="lazy"
+              alt="Open the Tojdoron Logistics website"
+            />
+          </a>
+          <div>
+            <div class="meta">02 / Logistics</div>
+            <h3>Tojdoron Logistics</h3>
+            <p>
+              I built a bilingual website for an international freight company in Dushanbe. Customers can
+              switch between English and Russian, compare shipping options, and request a quote.
+            </p>
+            <a class="line-link" href="https://tojdoronlogistics.com/" target="_blank" rel="noopener"
+              >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </article>
+        <article class="project">
+          <a class="visual aerospace" href="https://woot-tech.com/" target="_blank" rel="noopener">
+            <img
+              src="assets/woot.webp"
+              width="1440"
+              height="920"
+              loading="lazy"
+              alt="Open the Woot Tech website"
+            />
+          </a>
+          <div>
+            <div class="meta">03 / Aerospace</div>
+            <h3>Woot Tech</h3>
+            <p>
+              I rebuilt Woot Tech’s corporate site in Next.js and deployed it to the cloud. Visitors can
+              explore aircraft in 3D and browse the product catalogue.
+            </p>
+            <a class="line-link" href="https://woot-tech.com/" target="_blank" rel="noopener"
+              >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </article>
+      </section>
+      <section class="dark" id="services">
+        <div class="wrap section split">
+          <div>
+            <div class="label">Services</div>
+            <h2>What I do<span>.</span></h2>
+          </div>
+          <div class="offer">
+            <div>
+              <h3>Website design &amp; development</h3>
+              <p>
+                I take business sites and landing pages from the first layout through launch. I handle design,
+                responsive development, accessibility, and technical SEO.
+              </p>
             </div>
-        </section>
-        <section class="content-sections">
-            <div class="sections chapters">
-                <section class="chapter" id="qualifications" data-chapter data-nav-section>
-                    <div class="chapter-head">
-                        <h2 class="section-title chapter-title">Qualifications</h2>
-                        <div class="chapter-progress" aria-hidden="true"></div>
-                    </div>
-                    <div class="chapter-body">
-                        <div class="section-body">
-                            <div class="beat" data-beat>
-                                <div class="qual-grid" data-reveal-group>
-                                    <div class="qual-card reveal reveal-up">
-                                        <img src="hu_logo.png" alt="Habib University" class="qual-logo">
-                                        <div class="qual-title">BS Computer Engineering — Habib University</div>
-                                        <div class="qual-meta">4th year student</div>
-                                        <div class="qual-meta">CGPA: 3.4</div>
-                                    </div>
-                                    <div class="qual-card reveal reveal-up">
-                                        <img src="akhss.png" alt="Aga Khan Higher Secondary School, Hyderabad" class="qual-logo">
-                                        <div class="qual-title">Matriculation — Aga Khan Higher Secondary School, Hyderabad</div>
-                                        <div class="qual-meta">A grade</div>
-                                    </div>
-                                    <div class="qual-card reveal reveal-up">
-                                        <img src="akhss.png" alt="Aga Khan Higher Secondary School, Hyderabad" class="qual-logo">
-                                        <div class="qual-title">Intermediate — Aga Khan Higher Secondary School, Hyderabad</div>
-                                        <div class="qual-meta">A grade</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="chapter" id="certifications" data-chapter data-nav-section>
-                    <div class="chapter-head">
-                        <h2 class="section-title chapter-title">Certifications</h2>
-                        <div class="chapter-progress" aria-hidden="true"></div>
-                    </div>
-                    <div class="chapter-body">
-                        <div class="section-body">
-                            <div class="beat" data-beat>
-                                <div class="cert-slider reveal reveal-up" data-cert-slider>
-                                    <ul class="cert-list" data-reveal-group>
-                                        <li>
-                                            <div class="cert-item">
-                                                <span class="cert-title">Cisco CyberOps From NetAcademy</span>
-                                                <a class="btn-verify" href="https://www.credly.com/badges/381e9ab3-b180-4498-86cb-478664052944/linked_in_profile" target="_blank" rel="noopener" aria-label="Verify Cisco CyberOps credential">Verify credential</a>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="cert-item">
-                                                <span class="cert-title">Cisco Endpoint Security From NetAcademy</span>
-                                                <a class="btn-verify" href="https://www.credly.com/badges/b361d58d-ea17-48e3-8c30-154808671bbf/public_url" target="_blank" rel="noopener" aria-label="Verify Cisco Endpoint Security credential">Verify credential</a>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="cert-item">
-                                                <span class="cert-title">Exploitation and Pentesting with Metasploit From IBM</span>
-                                                <a class="btn-verify" href="https://www.coursera.org/account/accomplishments/verify/2R2UZ185ZL5G" target="_blank" rel="noopener" aria-label="Verify Metasploit credential">Verify credential</a>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="cert-item">
-                                                <span class="cert-title">AWS Cloud Practitioner From Datacamp</span>
-                                                <a class="btn-verify" href="https://www.datacamp.com/completed/statement-of-accomplishment/track/29b5b3c64df6550d3c90c4bdd0ba86b4d15c584f" target="_blank" rel="noopener" aria-label="Verify AWS Cloud Practitioner credential">Verify credential</a>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="cert-item">
-                                                <span class="cert-title">Pre-Security Path From THM</span>
-                                                <a class="btn-verify" href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-GENPPPSY05.pdf" target="_blank" rel="noopener" aria-label="Verify Pre-Security Path credential">Verify credential</a>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="cert-item">
-                                                <span class="cert-title">Scan Systems with Nmap Path From Codecademy</span>
-                                                <a class="btn-verify" href="https://www.codecademy.com/profiles/basilkhowaja/certificates/8a755949f5374c06b088f439d70e9334" target="_blank" rel="noopener" aria-label="Verify Scan Systems with Nmap Path credential">Verify credential</a>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="chapter" id="experience" data-chapter data-nav-section>
-                    <div class="chapter-head">
-                        <h2 class="section-title chapter-title">Work Experience</h2>
-                        <div class="chapter-progress" aria-hidden="true"></div>
-                    </div>
-                    <div class="chapter-body">
-                        <div class="section-body">
-                            <div class="beat" data-beat>
-                                <p class="reveal reveal-up">Below is the work experience of ~2 years I have got uptil now in my undergraduate journey at Habib University as a student of BS Computer Engineering.</p>
-                            </div>
-                            <div class="beat" data-beat>
-                                <h3 class="subsection-title reveal reveal-up">Summer Tehqeeq and Research Program 2024</h3>
-                                <p class="project-desc reveal reveal-up">Selected by the Office of Research at Habib University for this paid project based on academic performance.<br> Research title: “Estimation of transmission line parameters using PMU measurements with bad-data detection.”</p>
-                                <div class="project-poster-row project-poster-row--image-centered project-poster-row--ascon" data-reveal-group>
-                                    <figure class="project-poster reveal reveal-left">
-                                        <img src="strp1_poster.jpeg" alt="Poster for 2024 Summer Tehqeeq project: Estimation of transmission line parameters using PMU measurements" />
-                                    </figure>
-                                    <ul class="project-highlights reveal reveal-right">
-                                        <li>Simulated TL models in MATLAB Simulink.</li>
-                                        <li>Applied algorithms for parameter estimation.</li>
-                                        <li>Developed a framework for bad-data detection using curated datasets.</li>
-                                        <li>Bad-data identification success rate: 94.3%.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="beat" data-beat>
-                                <h3 class="subsection-title reveal reveal-up">Summer Tehqeeq and Research Program 2025</h3>
-                                <p class="project-desc reveal reveal-up">Recently I got selected for this project under the stream of Summer Tehqeeq and Research Program<br> based on my performance in earlier projects. <br><br> Title of project: “In-house design and development of an IoT toolkit integrated with the cloud.”</p>
-                                <div class="project-poster-row project-poster-row--image-centered" data-reveal-group>
-                                    <figure class="project-poster project-poster--match2024 reveal reveal-left">
-                                        <img src="strp1_2025.png" alt="Poster for 2025 Summer Tehqeeq project: In-house design and development of an IoT toolkit integrated with the cloud" />
-                                    </figure>
-                                    <ul class="project-highlights reveal reveal-right">
-                                        <li>Learnt IoT communication protocols.</li>
-                                        <li>Interfaced real-world sensors on ESP32 for data collection.</li>
-                                        <li>Deployed a full cloud segment for data storage and analytics on AWS.</li>
-                                        <li>Integrated AWS Lambda, EC2, and DynamoDB with IAM-based access control.</li>
-                                        <li>Enhanced security mechanisms for data transfer to AWS.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="beat" data-beat>
-                                <h3 class="subsection-title reveal reveal-up">Woot Tech — Web &amp; Cloud Deployment</h3>
-                                <div class="project-poster-row" data-reveal-group>
-                                    <div class="project-poster-col">
-                                        <figure class="project-poster project-poster--logo reveal reveal-left">
-                                            <img src="woot_logo.png" alt="Woot Tech logo" />
-                                        </figure>
-                                    </div>
-                                    <ul class="project-highlights reveal reveal-right">
-                                        <li>Currently building the company website.</li>
-                                        <li>Deploying the site to cloud infrastructure.</li>
-                                        <li>Managing updates and production releases.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="chapter" id="projects" data-chapter data-nav-section>
-                    <div class="chapter-head">
-                        <h2 class="section-title chapter-title">Projects</h2>
-                        <div class="chapter-progress" aria-hidden="true"></div>
-                    </div>
-                    <div class="chapter-body">
-                        <div class="section-body">
-                            <div class="beat" data-beat>
-                                <h2 class="section-title project-section-title reveal reveal-up" id="academic-projects">Academic Projects</h2>
-                            </div>
-                            <div class="beat" data-beat>
-                                <h3 class="subsection-title reveal reveal-up">Simulating DDoS Attacks in Cloud Networks and Exploring AI Mitigation Techniques</h3>
-                                <p class="project-desc reveal reveal-up">Built botnets in GNS3 to simulate large-scale DDoS attacks on cloud-based infrastructures and measured their impact. Designed and deployed AI-based detection and mitigation techniques, enabling automated threat response and anomaly detection. The project reflects real-world security operations (SIEM/EDR) and strengthens incident response capabilities in cloud environments.</p>
-                                <figure class="project-poster reveal reveal-up">
-                                    <img src="botnets.png" alt="GNS3 botnets setup used to simulate DDoS attacks" />
-                                </figure>
-                                <p class="project-skills reveal reveal-up"><strong>Key Skills:</strong> Cloud Security, Threat Simulation, AI-driven Detection, Incident Response, SIEM/EDR</p>
-                                <div class="project-actions reveal reveal-up">
-                                    <a class="btn-verify" href="https://broken-violet-816.linkyhost.com" target="_blank" rel="noopener" aria-label="View project report for DDoS simulation">View project report</a>
-                                </div>
-                            </div>
-                            <div class="beat" data-beat>
-                                <h3 class="subsection-title reveal reveal-up">GuardIoT:AWS-Based IoT Home Safety &amp; Security System</h3>
-                                <p class="project-desc reveal reveal-up">Designed and implemented a multi-hazard IoT home safety and security system using an ESP32-based edge node integrated with AWS cloud services. The system monitors fire, gas leakage, smoke, motion, environmental conditions, and abnormal vibrations, enabling real-time monitoring and automated alerts for safety-critical events.</p>
-                                <div class="aws-pipeline-row reveal reveal-up">
-                                    <img class="aws-node" src="esp32.png" alt="ESP32 node" />
-                                    <span class="aws-arrow" aria-hidden="true">➜</span>
-                                    <img class="aws-pipeline" src="aws_pipeline.png" alt="AWS pipeline architecture for the IoT home safety and security system" />
-                                </div>
-                                <div class="project-actions reveal reveal-up">
-                                    <a class="btn-verify" href="https://guardiot.vercel.app/" target="_blank" rel="noopener" aria-label="View GuardIoT site">View site</a>
-                                </div>
-                                <ul class="project-highlights reveal reveal-up">
-                                    <li>ESP32-based multi-sensor node for home safety and security monitoring</li>
-                                    <li>Fire, gas (LPG), smoke, motion, environmental, and vibration sensing</li>
-                                    <li>Real-time data transmission to AWS using MQTT and HTTP over TLS</li>
-                                    <li>Cloud-side processing and storage using AWS services</li>
-                                    <li>Automated email alerts triggered during abnormal or hazardous events</li>
-                                    <li>Centralized visualization of sensor data through cloud dashboards</li>
-                                </ul>
-                            </div>
-                            <div class="beat" data-beat>
-                                <h3 class="subsection-title reveal reveal-up">AspidIoT: lightweight cryptography based VPN for IoT devices</h3>
-                                <p class="project-desc reveal reveal-up">Final Year Project (ongoing): Developing a modular cryptographic framework to secure IoT device-to-hub communication using lightweight algorithms such as ASCON, TinyAES, and SPECK. Implementing application-layer encrypted tunnels, cipher switching, and performance benchmarking for execution time and memory usage. The framework would implement a IAM-like access control, device authentication, and compliance-driven security design, aligning with NIST lightweight cryptography standard.</p>
-                                <p class="project-skills reveal reveal-up"><strong>Key Skills:</strong> IoT Security, Lightweight Encryption, IAM Principles, NIST Compliance, Secure Tunneling.</p>
-                                <div class="project-actions reveal reveal-up">
-                                    <a class="btn-verify" href="https://aspid-iot.vercel.app/" target="_blank" rel="noopener" aria-label="View AspidIoT site">View site</a>
-                                </div>
-                                <section class="network">
-                                    <div class="network-text reveal reveal-up">
-                                        <p>Secure LWC VPN telemetry mesh for resource-constrained IoT nodes.</p>
-                                    </div>
-                                    <div class="network-viz reveal reveal-up" aria-hidden="true">
-                                        <svg class="network-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
-                                            <line x1="12" y1="18" x2="52" y2="46" />
-                                            <line x1="88" y1="18" x2="52" y2="46" />
-                                            <line x1="14" y1="82" x2="52" y2="58" />
-                                            <line x1="86" y1="82" x2="52" y2="58" />
-                                            <line x1="28" y1="50" x2="52" y2="52" />
-                                            <line x1="74" y1="50" x2="52" y2="52" />
-                                        </svg>
-                                        <div class="sink-node">
-                                            <div class="sink-screen"></div>
-                                            <div class="sink-base"></div>
-                                            <span class="sink-label">Gateway</span>
-                                        </div>
-                                        <div class="node node-1">
-                                            <img src="esp32.png" alt="ESP32 node" />
-                                        </div>
-                                        <div class="node node-2">
-                                            <img src="esp32.png" alt="ESP32 node" />
-                                        </div>
-                                        <div class="node node-3">
-                                            <img src="esp32.png" alt="ESP32 node" />
-                                        </div>
-                                        <div class="node node-4">
-                                            <img src="esp32.png" alt="ESP32 node" />
-                                        </div>
-                                        <div class="node node-5">
-                                            <img src="esp32.png" alt="ESP32 node" />
-                                        </div>
-                                        <span class="lwc-tag tag-main">LWC secure channels</span>
-                                    </div>
-                                </section>
-                            </div>
-                            <div class="beat" data-beat>
-                                <h2 class="section-title project-section-title reveal reveal-up" id="side-projects">Side Projects</h2>
-                                <p class="project-desc reveal reveal-up">Alongside my academic work, I also build side projects that explore embedded tooling, infrastructure operations, and practical automation. BaudTide focuses on calm serial workflows for embedded development, Infratic on Linux server operations, and Wpify on structured WhatsApp automation through a production-style local control cockpit.</p>
-                                <div class="side-project-card side-project-card--baudtide reveal reveal-up">
-                                    <div class="side-project-card__visual">
-                                        <figure class="side-project-logo-wrap">
-                                            <img src="baudtide-logo.png" alt="BaudTide logo" class="side-project-logo side-project-logo--baudtide" />
-                                        </figure>
-                                    </div>
-                                    <div class="side-project-card__content">
-                                        <h4 class="side-project-title">BaudTide</h4>
-                                        <p class="side-project-copy">BaudTide is a calm Linux desktop serial monitor for ESP32, Arduino, and USB/TTY devices. Built with Tauri and React, it supports automatic port discovery, multi-port terminal workspaces, text and hexadecimal transmission, filtered live output, local raw-log capture, and exportable session logs for embedded development.</p>
-                                        <div class="project-actions reveal reveal-up">
-                                            <a class="btn-verify" href="https://github.com/basilk15/baudtide" target="_blank" rel="noopener" aria-label="View the BaudTide repository on GitHub">
-                                                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="margin-right:8px">
-                                                    <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38-.01-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-                                                </svg>
-                                                View on GitHub
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="side-project-card reveal reveal-up">
-                                    <div class="side-project-card__visual">
-                                        <figure class="side-project-logo-wrap">
-                                            <img src="infratic.png" alt="Infratic logo" class="side-project-logo" />
-                                        </figure>
-                                    </div>
-                                    <div class="side-project-card__content">
-                                        <h4 class="side-project-title">Infratic</h4>
-                                        <p class="side-project-copy">Infratic is an Electron-powered desktop app for Linux operations that gives teams a faster way to manage servers over SSH from one interface. It brings service discovery, health checks, logs, metrics, deploy commands, and an embedded terminal into a single command center so operators can monitor systems and take action without constantly switching between tools.</p>
-                                        <div class="project-actions reveal reveal-up">
-                                            <a class="btn-verify" href="https://github.com/basilk15/infratic" target="_blank" rel="noopener" aria-label="View the Infratic repository on GitHub">
-                                                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="margin-right:8px">
-                                                    <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-                                                </svg>
-                                                View on GitHub
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="side-project-card side-project-card--wpify reveal reveal-up">
-                                    <div class="side-project-card__visual">
-                                        <figure class="side-project-logo-wrap">
-                                            <img src="wpify__1_-removebg-preview.png" alt="Wpify logo" class="side-project-logo side-project-logo--wpify" />
-                                        </figure>
-                                    </div>
-                                    <div class="side-project-card__content">
-                                        <h4 class="side-project-title">Wpify</h4>
-                                        <p class="side-project-copy">Wpify is a production-structured WhatsApp automation platform for Linux that combines a Next.js cockpit with a Node.js and Express backend. It supports queued sending, rule-based replies and forwarding, scheduled messages, activity logging, dashboard metrics, API-key protection, and persistent WhatsApp sessions so messaging workflows can be managed from one controlled local interface.</p>
-                                        <div class="project-actions reveal reveal-up">
-                                            <a class="btn-verify" href="https://github.com/basilk15/Wpify" target="_blank" rel="noopener" aria-label="View the Wpify repository on GitHub">
-                                                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="margin-right:8px">
-                                                    <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-                                                </svg>
-                                                View on GitHub
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="chapter" id="achievements" data-chapter data-nav-section>
-                    <div class="chapter-head">
-                        <h2 class="section-title chapter-title">My Recent Achievements</h2>
-                        <div class="chapter-progress" aria-hidden="true"></div>
-                    </div>
-                    <div class="chapter-body">
-                        <div class="section-body">
-                            <div class="beat" data-beat>
-                                <div class="project-poster-row achievement-award-row" data-reveal-group>
-                                    <div class="project-poster-col">
-                                        <div class="achievement-award-media reveal reveal-left" aria-label="Best Capstone Design Project award media">
-                                            <figure class="achievement-award-photo achievement-award-photo--primary">
-                                                <img src="fyp award 1.png" alt="AspidIoT team receiving the Best Capstone Design Project award for Computer Engineering" />
-                                            </figure>
-                                            <figure class="achievement-award-photo achievement-award-photo--certificate">
-                                                <img src="fyp award 2.png" alt="Certificate of Achievement for Best Capstone Design Project in Computer Engineering awarded to Basil Khowaja" />
-                                            </figure>
-                                        </div>
-                                    </div>
-                                    <ul class="project-highlights reveal reveal-right">
-                                        <li>Won <strong>Best Capstone Design Project for Computer Engineering</strong> from the <strong>Class of 2026</strong> for my Final Year Project, <strong>AspidIoT</strong>.</li>
-                                        <li>Implemented a custom lightweight VPN-style application protocol over TCP between ESP32 clients and a sink server.</li>
-                                        <li>Built the secure session flow with PSK-HMAC authentication, X25519 key exchange, HKDF-SHA256 key derivation, HMAC-BLAKE2s checks, and ASCON AEAD encrypted telemetry.</li>
-                                        <li>Created an end-to-end secure telemetry pipeline that authenticates devices, establishes encrypted sessions, and periodically refreshes session keys.</li>
-                                        <li>Validated the prototype with multiple ESP32 devices to demonstrate secure, lightweight communication for resource-constrained IoT systems.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="beat" data-beat>
-                                <div class="project-poster-row" data-reveal-group>
-                                    <div class="project-poster-col">
-                                        <figure class="project-poster reveal reveal-left">
-                                            <img src="ascon.png" alt="ASCON: recent contributions" />
-                                        </figure>
-                                        <div class="project-actions reveal reveal-up">
-                                            <a class="btn-verify" href="https://github.com/ascon/ascon-c" target="_blank" rel="noopener" aria-label="See the ASCON contributions on GitHub">
-                                                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="margin-right:8px">
-                                                    <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-                                                </svg>
-                                                See at GitHub
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <ul class="project-highlights reveal reveal-right">
-                                        <li>Recently I became an official contributor for the ASCON LWC algorithm.</li>
-                                        <li>Updated AEAD encrypt and decrypt routines in the official C implementation.</li>
-                                        <li>Securely cleaned State and keys using a helper function to mitigate potential side-channel attacks.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="beat" data-beat>
-                                <div class="project-poster-row" data-reveal-group>
-                                    <div class="project-poster-col">
-                                        <figure class="project-poster reveal reveal-left">
-                                            <img src="ctf_result.jpeg" alt="GlacierCTF 2025 result showing Crypto_bandits placed 51st out of 503 teams with 1069 points" />
-                                        </figure>
-                                        <div class="project-actions reveal reveal-up">
-                                            <a class="btn-verify" href="https://lnkd.in/d4YVPHTn" target="_blank" rel="noopener" aria-label="View GlacierCTF 2025 scoreboard">
-                                                View scoreboard
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <ul class="project-highlights reveal reveal-right">
-                                        <li>Competed solo in <strong>GlacierCTF 2025</strong> as <strong>Crypto_bandits</strong> in a highly competitive European cybersecurity CTF featuring 503 teams.</li>
-                                        <li>Finished <strong>51st overall</strong> with <strong>1069 points</strong>, competing against a field made up largely of duo and squad teams.</li>
-                                        <li>Solved <strong>Secret Sharing Platform</strong>, a 369-point cryptography challenge that only 28 teams cleared during the event.</li>
-                                        <li>Recorded solves across cryptography, reverse engineering, web, pwn, and misc categories.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="chapter" id="publications" data-chapter data-nav-section>
-                    <div class="chapter-head">
-                        <h2 class="section-title chapter-title">Publications</h2>
-                        <div class="chapter-progress" aria-hidden="true"></div>
-                    </div>
-                    <div class="publication-logo-band reveal reveal-up">
-                        <img src="icomet_logo.png" alt="ICOMET 2026 conference logo" />
-                    </div>
-                    <div class="chapter-body">
-                        <div class="section-body">
-                            <div class="beat" data-beat>
-                                <div class="publication-content-card">
-                                    <h3 class="subsection-title reveal reveal-up">Evaluation of IoT Protocol Performance in a Cloud-Enabled Home Safety System</h3>
-                                    <p class="project-desc reveal reveal-up">Accepted at <strong>ICOMET 2026</strong>, this paper evaluates and compares MQTT, HTTP, and CoAP in a cloud-enabled home safety system where an ESP32 edge node transmits data to AWS and the cloud layer generates real-time safety alerts.</p>
-                                    <div class="project-actions publication-actions reveal reveal-up">
-                                        <a class="btn-verify" href="https://ieeexplore.ieee.org/document/11591711" target="_blank" rel="noopener" aria-label="Read Evaluation of IoT Protocol Performance in a Cloud-Enabled Home Safety System on IEEE Xplore">
-                                            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                                                <path fill="currentColor" d="M14 3h7v7h-2V6.41l-8.29 8.3-1.42-1.42L17.59 5H14V3ZM5 5h6v2H5v12h12v-6h2v8H3V5h2Z"/>
-                                            </svg>
-                                            Read on IEEE Xplore
-                                        </a>
-                                    </div>
-                                    <ul class="project-highlights reveal reveal-up">
-                                        <li>Accepted for presentation at <strong>The 5th International Conference on Computing, Mathematics and Engineering Technologies (ICOMET 2026)</strong>.</li>
-                                        <li>Compares the performance of <strong>MQTT, HTTP, and CoAP</strong> for IoT communication in a practical home safety system architecture.</li>
-                                        <li>Builds on an implementation where an <strong>ESP32</strong> sends sensor data to <strong>AWS</strong>, which then processes events and generates alerts.</li>
-                                        <li>Highlights protocol-level tradeoffs relevant to cloud-connected safety systems, real-time monitoring, and dependable IoT design.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+            <div>
+              <h3>Full-stack applications</h3>
+              <p>
+                I build dashboards, customer portals, and internal tools with React, Next.js, and Node.js,
+                connecting the interface to your data and APIs.
+              </p>
             </div>
-        </section>
+            <div>
+              <h3>Cloud deployment</h3>
+              <p>
+                I set up hosting, domains, and automated releases on AWS or Vercel. I can also move an
+                existing site to a new stack and maintain it after launch.
+              </p>
+            </div>
+            <a class="pill" href="#contact"
+              >Discuss a project <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section split" id="about">
+        <img
+          class="portrait"
+          src="assets/basil.webp"
+          alt="Basil Khowaja at Habib University"
+          loading="lazy"
+        />
+        <div>
+          <div class="label">About me</div>
+          <h2>Hi, I’m Basil<span>.</span></h2>
+          <p>
+            I work on both sides of a website, from the first screen a visitor sees to the server that
+            delivers it. I like working directly with clients, especially when the first step is figuring out
+            what their customers need to do.
+          </p>
+          <p>
+            My background is in computer engineering at Habib University, class of 2026. I’ve built tools for
+            Linux and embedded systems, researched cloud-connected sensors, and contributed to the ASCON
+            open-source project.
+          </p>
+          <a class="line-link" href="https://github.com/basilk15" target="_blank" rel="noopener"
+            >Explore my GitHub <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="wrap section split" id="experience">
+        <div>
+          <div class="label">Background</div>
+          <h2>Experience<span>.</span></h2>
+        </div>
+        <div class="history">
+          <article>
+            <div class="meta">Web &amp; cloud deployment</div>
+            <h3>Woot Tech</h3>
+            <p>Website development, cloud hosting, and production releases for the aerospace company.</p>
+          </article>
+          <article>
+            <div class="meta">Summer Tehqeeq Program / 2025</div>
+            <h3>Habib University</h3>
+            <p>Built a cloud-connected IoT toolkit with ESP32 sensors, AWS Lambda, EC2, and DynamoDB.</p>
+            <a class="line-link" href="assets/research-2025.webp">View research poster ↗</a>
+          </article>
+          <article>
+            <div class="meta">Summer Tehqeeq Program / 2024</div>
+            <h3>Habib University</h3>
+            <p>
+              Simulated transmission lines in MATLAB and developed a system that identified 94.3% of bad data
+              in the research dataset.
+            </p>
+            <a class="line-link" href="assets/research-2024.webp">View research poster ↗</a>
+          </article>
+        </div>
+      </section>
+      <section class="wrap archive" aria-label="Engineering portfolio">
+        <details id="side-projects">
+          <summary>Software projects</summary>
+          <ul>
+            <li>
+              <a href="https://github.com/basilk15/baudtide"
+                >BaudTide <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              A Linux serial monitor for embedded devices, built with Tauri and React.
+            </li>
+            <li>
+              <a href="https://github.com/basilk15/infratic"
+                >Infratic <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              An Electron desktop app for managing Linux servers over SSH.
+            </li>
+            <li>
+              <a href="https://github.com/basilk15/Wpify"
+                >Wpify <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              A WhatsApp automation dashboard for scheduling messages and managing replies.
+            </li>
+          </ul>
+        </details>
+        <details id="academic-projects">
+          <summary>Academic projects</summary>
+          <ul>
+            <li>
+              <a href="https://aspid-iot.vercel.app/"
+                >AspidIoT <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              A lightweight framework for secure communication between IoT devices.
+            </li>
+            <li>
+              <a href="https://guardiot.vercel.app/"
+                >GuardIoT <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              An ESP32 home safety system that sends sensor readings and alerts through AWS.
+            </li>
+            <li>
+              <a href="https://broken-violet-816.linkyhost.com"
+                >Cloud security study <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              Research on automated detection of traffic anomalies in simulated cloud networks.
+            </li>
+          </ul>
+        </details>
+        <details id="achievements">
+          <summary>Achievements</summary>
+          <ul>
+            <li>
+              <a href="https://aspid-iot.vercel.app/"
+                >Best Capstone Design Project <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              Computer Engineering, Habib University, 2026. Awarded for AspidIoT.<a
+                class="evidence"
+                href="assets/award.webp"
+                >View award certificate ↗</a
+              >
+            </li>
+            <li>
+              <a href="https://github.com/ascon/ascon-c"
+                >ASCON contributor <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              Contributed to the official C implementation.
+            </li>
+            <li>
+              <a href="https://lnkd.in/d4YVPHTn"
+                >GlacierCTF 2025 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              Placed 51st out of 503 teams as a solo participant.<a class="evidence" href="assets/score.webp"
+                >View results ↗</a
+              >
+            </li>
+          </ul>
+        </details>
+        <details id="publications">
+          <summary>Publications</summary>
+          <ul>
+            <li>
+              <a href="https://ieeexplore.ieee.org/document/11591711"
+                >Evaluation of IoT Protocol Performance in a Cloud-Enabled Home Safety System
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              ICOMET 2026 · IEEE Xplore
+            </li>
+          </ul>
+        </details>
+        <details id="qualifications">
+          <summary>Education</summary>
+          <ul>
+            <li><b>BS Computer Engineering</b> Habib University · Class of 2026 · CGPA 3.4</li>
+            <li>
+              <b>Matriculation and Intermediate</b> Aga Khan Higher Secondary School, Hyderabad · A grade in
+              both
+            </li>
+          </ul>
+        </details>
+        <details id="certifications">
+          <summary>Certifications</summary>
+          <ul>
+            <li>
+              <a href="https://www.credly.com/badges/381e9ab3-b180-4498-86cb-478664052944/linked_in_profile"
+                >Cisco CyberOps <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="https://www.credly.com/badges/b361d58d-ea17-48e3-8c30-154808671bbf/public_url"
+                >Cisco Endpoint Security <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="https://www.coursera.org/account/accomplishments/verify/2R2UZ185ZL5G"
+                >IBM · Exploitation and Pentesting with Metasploit
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://www.datacamp.com/completed/statement-of-accomplishment/track/29b5b3c64df6550d3c90c4bdd0ba86b4d15c584f"
+                >DataCamp · AWS Cloud Practitioner
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-GENPPPSY05.pdf"
+                >TryHackMe · Pre Security <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://www.codecademy.com/profiles/basilkhowaja/certificates/8a755949f5374c06b088f439d70e9334"
+                >Codecademy · Scan Systems with Nmap
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </li>
+            <li><a href="https://tryhackme.com/p/bas1lk15">TryHackMe profile ↗</a></li>
+          </ul>
+        </details>
+      </section>
     </main>
-    <script defer src="script.js"></script>
-</body>
+    <footer class="dark" id="contact">
+      <div class="wrap">
+        <div class="label">Contact</div>
+        <h2>Let’s talk<span>.</span></h2>
+        <p>Have a website in mind? Send me a short brief and your timeline.</p>
+        <div class="email">
+          <a href="mailto:basilkhowaja123@gmail.com"
+            >basilkhowaja123@gmail.com <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+          <button type="button" aria-label="Copy email address" title="Copy email address">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="8" y="8" width="13" height="13" rx="2" />
+              <path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1" />
+            </svg>
+          </button>
+          <small role="status"></small>
+        </div>
+        <div class="end">
+          <span>© 2026 Basil Khowaja</span>
+          <div>
+            <a href="https://github.com/basilk15"
+              >GitHub <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a
+            ><a href="https://www.linkedin.com/in/basil-khowaja-073b9825b/"
+              >LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <a href="#home"
+            >Back to top <svg class="icon"><use href="#down" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

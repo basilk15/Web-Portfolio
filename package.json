@@ -1,5 +1,6 @@
 {
+  "private": true,
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && cp index.html style.css script.js *.png *.jpeg dist/"
+    "build": "rm -rf dist && mkdir dist && cp -R index.html style.css script.js assets dist/"
   }
 }
