@@ -6,6 +6,33 @@ const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 const scenery = document.querySelector(".scenery");
 const contact = document.querySelector("#contact");
 
+const theme = document.querySelector(".theme");
+const root = document.documentElement;
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(night) {
+  root.classList.toggle("night", night);
+  theme.setAttribute("aria-pressed", String(night));
+  theme.title = night ? "Switch to daylight" : "Switch to night mode";
+  themeColor.content = night ? "#0b1726" : "#f9f7f1";
+}
+applyTheme(root.classList.contains("night"));
+theme.hidden = false;
+theme.addEventListener("click", () => {
+  const night = !root.classList.contains("night");
+  const change = () => {
+    applyTheme(night);
+    try {
+      localStorage.setItem("portfolio-night", night ? "yes" : "no");
+    } catch {}
+  };
+  if (!motion.matches || !document.startViewTransition) return change();
+  const rect = theme.getBoundingClientRect();
+  root.style.setProperty("--source-x", rect.left + rect.width / 2 + "px");
+  root.style.setProperty("--source-y", rect.top + rect.height / 2 + "px");
+  document.startViewTransition(change);
+});
+
 function toggleMenu(open) {
   header.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
@@ -193,17 +220,74 @@ function showShot(direction = 0) {
   stage.replaceChildren(shot);
 }
 
+// Keep the illustration visible until both responsive captures are ready.
+const autoPreview = matchMedia("(max-width:800px), (hover:none), (pointer:coarse)");
+function setupInlinePreview(project, art) {
+  const swap = project.querySelector(".swap");
+  const shots = [...art.querySelectorAll(".site-shots img")];
+  let selected = false;
+  let timer;
+  let observing = false;
+
+  function update() {
+    const ready = shots.every((image) => image.complete && image.naturalWidth);
+    art.classList.toggle("revealed", selected && ready);
+    swap.querySelector("span").textContent = selected ? "Show art" : "Show site";
+  }
+  function reveal(value) {
+    clearTimeout(timer);
+    selected = value;
+    update();
+  }
+  shots.forEach((image) => image.addEventListener("load", update));
+  art.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "touch") reveal(true);
+  });
+  art.addEventListener("pointerleave", () => {
+    if (!autoPreview.matches && !art.matches(":focus-visible")) reveal(false);
+  });
+  art.addEventListener("focus", () => {
+    if (art.matches(":focus-visible")) reveal(true);
+  });
+  art.addEventListener("blur", () => {
+    if (!autoPreview.matches && !art.matches(":hover")) reveal(false);
+  });
+  swap.hidden = false;
+  swap.addEventListener("click", () => reveal(!selected));
+
+  // Touch users see each site once on entry. Only reset when the artwork leaves the screen.
+  if (!("IntersectionObserver" in window)) {
+    reveal(autoPreview.matches);
+    return;
+  }
+  const entryObserver = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[entries.length - 1];
+      if (!autoPreview.matches) return;
+      if (!entry.isIntersecting) {
+        observing = false;
+        reveal(false);
+      } else if (!observing && entry.intersectionRatio >= 0.5) {
+        observing = true;
+        if (!motion.matches) reveal(true);
+        else timer = setTimeout(() => reveal(true), 550);
+      }
+    },
+    { threshold: [0, 0.5] },
+  );
+  function useInputMode() {
+    entryObserver.disconnect();
+    observing = false;
+    reveal(false);
+    if (autoPreview.matches) entryObserver.observe(art);
+  }
+  autoPreview.addEventListener("change", useInputMode);
+  useInputMode();
+}
+
 projects.forEach((project, index) => {
   const art = project.querySelector(".visual");
-  const cursor = art.querySelector(".preview-cursor");
-  art.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" || !motion.matches) return;
-    const rect = art.getBoundingClientRect();
-    cursor.style.transform =
-      "translate(" + (event.clientX - rect.left - 34) + "px," + (event.clientY - rect.top - 34) + "px)";
-    cursor.classList.add("active");
-  });
-  art.addEventListener("pointerleave", () => cursor.classList.remove("active"));
+  setupInlinePreview(project, art);
 
   if (!viewer.showModal) return;
   for (const link of [art, project.querySelector(".preview-link")]) {

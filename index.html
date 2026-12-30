@@ -9,6 +9,12 @@
       content="I design, build and deploy custom websites and web applications. Explore my work for WTech Avionics, Tojdoron Logistics and Woot Tech, or get in touch about a project."
     />
     <meta name="theme-color" content="#f9f7f1" />
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-night") === "yes")
+          document.documentElement.classList.add("night");
+      } catch {}
+    </script>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/summit.webp" as="image" />
@@ -45,6 +51,23 @@
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
         </nav>
+        <button
+          class="theme"
+          aria-label="Night mode"
+          aria-pressed="false"
+          title="Switch to night mode"
+          hidden
+        >
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" />
+          </svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.15" />
+            <path
+              d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"
+            />
+          </svg>
+        </button>
         <a class="pill talk" href="#contact"
           >Let’s talk <svg class="icon"><use href="#arrow" /></svg
         ></a>
@@ -54,6 +77,8 @@
       <section id="home" class="hero" aria-labelledby="name">
         <div class="scenery" aria-hidden="true">
           <img src="assets/summit.webp" fetchpriority="high" alt="" />
+          <img class="moonlight" src="assets/moonlight.webp" fetchpriority="low" alt="" />
+          <span class="meteor"></span>
           <div class="flock">
             <svg><use href="#bird" /></svg><svg><use href="#bird" /></svg><svg><use href="#bird" /></svg>
             <svg><use href="#bird" /></svg><svg><use href="#bird" /></svg>
@@ -132,16 +157,51 @@
       </section>
       <section class="wrap section" id="work">
         <div class="label">Web development</div>
-        <h2>Selected work<span>.</span></h2>
+        <div class="work-heading">
+          <h2>Selected work<span>.</span></h2>
+          <span class="hint"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l6 17 3-7 7-3Z" /></svg>
+            Hover to preview</span
+          >
+        </div>
         <article class="project" data-shot="avionics">
           <a class="visual" href="assets/avionics.webp" aria-label="Preview WTech Avionics homepage">
-            <img src="assets/walnut.webp" alt="" width="1360" height="907" loading="lazy" />
-            <span aria-hidden="true" class="preview-cursor"
-              ><svg class="icon"><use href="#expand" /></svg
-            ></span>
+            <img
+              class="illustration"
+              src="assets/walnut.webp"
+              alt=""
+              width="1360"
+              height="907"
+              loading="lazy"
+            />
+            <span class="site-shots" aria-hidden="true">
+              <img
+                class="wide-shot"
+                src="assets/avionics.webp"
+                width="1440"
+                height="920"
+                loading="lazy"
+                alt=""
+              />
+              <img
+                class="phone-shot"
+                src="assets/avionics-mobile.webp"
+                width="780"
+                height="1688"
+                loading="lazy"
+                alt=""
+              />
+            </span>
           </a>
           <div class="description">
-            <div class="meta"><span>01</span>Avionics</div>
+            <div class="project-meta">
+              <div class="meta"><span>01</span>Avionics</div>
+              <button class="swap" type="button" hidden>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 8h16l-4-4m4 12H4l4 4" /></svg
+                ><span>Show site</span>
+              </button>
+            </div>
             <h3>WTech Avionics</h3>
             <p>
               I built a product site where visitors can explore aircraft and flight software, check autopilot
@@ -151,21 +211,53 @@
               <a class="line-link" href="https://www.wt-av.ai/" target="_blank" rel="noopener"
                 >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
               ></a>
-              <a class="preview-link" href="assets/avionics.webp" aria-label="Preview WTech Avionics"
-                ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg> Preview</a
+              <a
+                class="preview-link"
+                href="assets/avionics.webp"
+                aria-label="Fullscreen preview of WTech Avionics"
+                ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg> Fullscreen</a
               >
             </div>
           </div>
         </article>
         <article class="project" data-shot="tojdoron">
           <a class="visual" href="assets/tojdoron.webp" aria-label="Preview Tojdoron Logistics homepage">
-            <img src="assets/freight.webp" alt="" width="1360" height="907" loading="lazy" />
-            <span aria-hidden="true" class="preview-cursor"
-              ><svg class="icon"><use href="#expand" /></svg
-            ></span>
+            <img
+              class="illustration"
+              src="assets/freight.webp"
+              alt=""
+              width="1360"
+              height="907"
+              loading="lazy"
+            />
+            <span class="site-shots" aria-hidden="true">
+              <img
+                class="wide-shot"
+                src="assets/tojdoron.webp"
+                width="1440"
+                height="920"
+                loading="lazy"
+                alt=""
+              />
+              <img
+                class="phone-shot"
+                src="assets/tojdoron-mobile.webp"
+                width="780"
+                height="1688"
+                loading="lazy"
+                alt=""
+              />
+            </span>
           </a>
           <div class="description">
-            <div class="meta"><span>02</span>Logistics</div>
+            <div class="project-meta">
+              <div class="meta"><span>02</span>Logistics</div>
+              <button class="swap" type="button" hidden>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 8h16l-4-4m4 12H4l4 4" /></svg
+                ><span>Show site</span>
+              </button>
+            </div>
             <h3>Tojdoron Logistics</h3>
             <p>
               I built a bilingual website for an international freight company in Dushanbe. Customers can
@@ -175,21 +267,46 @@
               <a class="line-link" href="https://tojdoronlogistics.com/" target="_blank" rel="noopener"
                 >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
               ></a>
-              <a class="preview-link" href="assets/tojdoron.webp" aria-label="Preview Tojdoron Logistics"
-                ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg> Preview</a
+              <a
+                class="preview-link"
+                href="assets/tojdoron.webp"
+                aria-label="Fullscreen preview of Tojdoron Logistics"
+                ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg> Fullscreen</a
               >
             </div>
           </div>
         </article>
         <article class="project" data-shot="woot">
           <a class="visual" href="assets/woot.webp" aria-label="Preview Woot Tech homepage">
-            <img src="assets/flight.webp" alt="" width="1360" height="907" loading="lazy" />
-            <span aria-hidden="true" class="preview-cursor"
-              ><svg class="icon"><use href="#expand" /></svg
-            ></span>
+            <img
+              class="illustration"
+              src="assets/flight.webp"
+              alt=""
+              width="1360"
+              height="907"
+              loading="lazy"
+            />
+            <span class="site-shots" aria-hidden="true">
+              <img class="wide-shot" src="assets/woot.webp" width="1440" height="920" loading="lazy" alt="" />
+              <img
+                class="phone-shot"
+                src="assets/woot-mobile.webp"
+                width="780"
+                height="1688"
+                loading="lazy"
+                alt=""
+              />
+            </span>
           </a>
           <div class="description">
-            <div class="meta"><span>03</span>Aerospace</div>
+            <div class="project-meta">
+              <div class="meta"><span>03</span>Aerospace</div>
+              <button class="swap" type="button" hidden>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 8h16l-4-4m4 12H4l4 4" /></svg
+                ><span>Show site</span>
+              </button>
+            </div>
             <h3>Woot Tech</h3>
             <p>
               I rebuilt Woot Tech’s corporate site in Next.js and deployed it to the cloud. Visitors can
@@ -199,8 +316,8 @@
               <a class="line-link" href="https://woot-tech.com/" target="_blank" rel="noopener"
                 >Visit website <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
               ></a>
-              <a class="preview-link" href="assets/woot.webp" aria-label="Preview Woot Tech"
-                ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg> Preview</a
+              <a class="preview-link" href="assets/woot.webp" aria-label="Fullscreen preview of Woot Tech"
+                ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg> Fullscreen</a
               >
             </div>
           </div>
@@ -317,144 +434,155 @@
         </div>
       </section>
       <section class="wrap archive" aria-label="Engineering portfolio">
-        <details id="side-projects">
-          <summary>Software projects</summary>
-          <ul>
-            <li>
-              <a href="https://github.com/basilk15/baudtide"
-                >BaudTide <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              A Linux serial monitor for embedded devices, built with Tauri and React.
-            </li>
-            <li>
-              <a href="https://github.com/basilk15/infratic"
-                >Infratic <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              An Electron desktop app for managing Linux servers over SSH.
-            </li>
-            <li>
-              <a href="https://github.com/basilk15/Wpify"
-                >Wpify <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              A WhatsApp automation dashboard for scheduling messages and managing replies.
-            </li>
-          </ul>
-        </details>
-        <details id="academic-projects">
-          <summary>Academic projects</summary>
-          <ul>
-            <li>
-              <a href="https://aspid-iot.vercel.app/"
-                >AspidIoT <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              A lightweight framework for secure communication between IoT devices.
-            </li>
-            <li>
-              <a href="https://guardiot.vercel.app/"
-                >GuardIoT <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              An ESP32 home safety system that sends sensor readings and alerts through AWS.
-            </li>
-            <li>
-              <a href="https://broken-violet-816.linkyhost.com"
-                >Cloud security study <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              Research on automated detection of traffic anomalies in simulated cloud networks.
-            </li>
-          </ul>
-        </details>
-        <details id="achievements">
-          <summary>Achievements</summary>
-          <ul>
-            <li>
-              <a href="https://aspid-iot.vercel.app/"
-                >Best Capstone Design Project <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              Computer Engineering, Habib University, 2026. Awarded for AspidIoT.<a
-                class="evidence"
-                href="assets/award.webp"
-                >View award certificate ↗</a
-              >
-            </li>
-            <li>
-              <a href="https://github.com/ascon/ascon-c"
-                >ASCON contributor <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              Contributed to the official C implementation.
-            </li>
-            <li>
-              <a href="https://lnkd.in/d4YVPHTn"
-                >GlacierCTF 2025 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              Placed 51st out of 503 teams as a solo participant.<a class="evidence" href="assets/score.webp"
-                >View results ↗</a
-              >
-            </li>
-          </ul>
-        </details>
-        <details id="publications">
-          <summary>Publications</summary>
-          <ul>
-            <li>
-              <a href="https://ieeexplore.ieee.org/document/11591711"
-                >Evaluation of IoT Protocol Performance in a Cloud-Enabled Home Safety System
-                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              ICOMET 2026 · IEEE Xplore
-            </li>
-          </ul>
-        </details>
-        <details id="qualifications">
-          <summary>Education</summary>
-          <ul>
-            <li><b>BS Computer Engineering</b> Habib University · Class of 2026 · CGPA 3.4</li>
-            <li>
-              <b>Matriculation and Intermediate</b> Aga Khan Higher Secondary School, Hyderabad · A grade in
-              both
-            </li>
-          </ul>
-        </details>
-        <details id="certifications">
-          <summary>Certifications</summary>
-          <ul>
-            <li>
-              <a href="https://www.credly.com/badges/381e9ab3-b180-4498-86cb-478664052944/linked_in_profile"
-                >Cisco CyberOps <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </li>
-            <li>
-              <a href="https://www.credly.com/badges/b361d58d-ea17-48e3-8c30-154808671bbf/public_url"
-                >Cisco Endpoint Security <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </li>
-            <li>
-              <a href="https://www.coursera.org/account/accomplishments/verify/2R2UZ185ZL5G"
-                >IBM · Exploitation and Pentesting with Metasploit
-                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </li>
-            <li>
-              <a
-                href="https://www.datacamp.com/completed/statement-of-accomplishment/track/29b5b3c64df6550d3c90c4bdd0ba86b4d15c584f"
-                >DataCamp · AWS Cloud Practitioner
-                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </li>
-            <li>
-              <a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-GENPPPSY05.pdf"
-                >TryHackMe · Pre Security <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </li>
-            <li>
-              <a
-                href="https://www.codecademy.com/profiles/basilkhowaja/certificates/8a755949f5374c06b088f439d70e9334"
-                >Codecademy · Scan Systems with Nmap
-                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </li>
-            <li><a href="https://tryhackme.com/p/bas1lk15">TryHackMe profile ↗</a></li>
-          </ul>
-        </details>
+        <div class="label">Engineering portfolio</div>
+        <div class="archive-columns">
+          <div>
+            <details open id="side-projects">
+              <summary>Software projects</summary>
+              <ul>
+                <li>
+                  <a href="https://github.com/basilk15/baudtide"
+                    >BaudTide <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                  A Linux serial monitor for embedded devices, built with Tauri and React.
+                </li>
+                <li>
+                  <a href="https://github.com/basilk15/infratic"
+                    >Infratic <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                  An Electron desktop app for managing Linux servers over SSH.
+                </li>
+                <li>
+                  <a href="https://github.com/basilk15/Wpify"
+                    >Wpify <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                  A WhatsApp automation dashboard for scheduling messages and managing replies.
+                </li>
+              </ul>
+            </details>
+            <details open id="academic-projects">
+              <summary>Academic projects</summary>
+              <ul>
+                <li>
+                  <a href="https://aspid-iot.vercel.app/"
+                    >AspidIoT <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                  A lightweight framework for secure communication between IoT devices.
+                </li>
+                <li>
+                  <a href="https://guardiot.vercel.app/"
+                    >GuardIoT <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                  An ESP32 home safety system that sends sensor readings and alerts through AWS.
+                </li>
+                <li>
+                  <a href="https://broken-violet-816.linkyhost.com"
+                    >Cloud security study <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                  Research on automated detection of traffic anomalies in simulated cloud networks.
+                </li>
+              </ul>
+            </details>
+            <details open id="publications">
+              <summary>Publications</summary>
+              <ul>
+                <li>
+                  <a href="https://ieeexplore.ieee.org/document/11591711"
+                    >Evaluation of IoT Protocol Performance in a Cloud-Enabled Home Safety System
+                    <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                  ICOMET 2026 · IEEE Xplore
+                </li>
+              </ul>
+            </details>
+          </div>
+          <div>
+            <details open id="achievements">
+              <summary>Achievements</summary>
+              <ul>
+                <li>
+                  <a href="https://aspid-iot.vercel.app/"
+                    >Best Capstone Design Project
+                    <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                  Computer Engineering, Habib University, 2026. Awarded for AspidIoT.<a
+                    class="evidence"
+                    href="assets/award.webp"
+                    >View award certificate ↗</a
+                  >
+                </li>
+                <li>
+                  <a href="https://github.com/ascon/ascon-c"
+                    >ASCON contributor <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                  Contributed to the official C implementation.
+                </li>
+                <li>
+                  <a href="https://lnkd.in/d4YVPHTn"
+                    >GlacierCTF 2025 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                  Placed 51st out of 503 teams as a solo participant.<a
+                    class="evidence"
+                    href="assets/score.webp"
+                    >View results ↗</a
+                  >
+                </li>
+              </ul>
+            </details>
+            <details open id="qualifications">
+              <summary>Education</summary>
+              <ul>
+                <li><b>BS Computer Engineering</b> Habib University · Class of 2026 · CGPA 3.4</li>
+                <li>
+                  <b>Matriculation and Intermediate</b> Aga Khan Higher Secondary School, Hyderabad · A grade
+                  in both
+                </li>
+              </ul>
+            </details>
+            <details open id="certifications">
+              <summary>Certifications</summary>
+              <ul>
+                <li>
+                  <a
+                    href="https://www.credly.com/badges/381e9ab3-b180-4498-86cb-478664052944/linked_in_profile"
+                    >Cisco CyberOps <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                </li>
+                <li>
+                  <a href="https://www.credly.com/badges/b361d58d-ea17-48e3-8c30-154808671bbf/public_url"
+                    >Cisco Endpoint Security <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                </li>
+                <li>
+                  <a href="https://www.coursera.org/account/accomplishments/verify/2R2UZ185ZL5G"
+                    >IBM · Exploitation and Pentesting with Metasploit
+                    <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.datacamp.com/completed/statement-of-accomplishment/track/29b5b3c64df6550d3c90c4bdd0ba86b4d15c584f"
+                    >DataCamp · AWS Cloud Practitioner
+                    <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                </li>
+                <li>
+                  <a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-GENPPPSY05.pdf"
+                    >TryHackMe · Pre Security <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.codecademy.com/profiles/basilkhowaja/certificates/8a755949f5374c06b088f439d70e9334"
+                    >Codecademy · Scan Systems with Nmap
+                    <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                  ></a>
+                </li>
+                <li><a href="https://tryhackme.com/p/bas1lk15">TryHackMe profile ↗</a></li>
+              </ul>
+            </details>
+          </div>
+        </div>
       </section>
     </main>
     <footer class="dark" id="contact">
